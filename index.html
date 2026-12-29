@@ -1,0 +1,1460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FCC – Fresh Cravings Cafe | Freshly Crafted. Always Delicious.</title>
+  <meta name="description" content="Fresh Cravings Cafe (FCC) - Burgers, Shawarma, Sandwiches, Samosas, Rolls, Masala Fries, Desserts & Drinks in Lahore. Order on WhatsApp." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       1. CSS VARIABLES & RESET
+       ========================================================================== */
+    :root {
+      --forest-green: #072A18;
+      --dark-green: #0D3A23;
+      --card-green: #11462B;
+      --deeper-green: #041B0F;
+      --gold: #F4C430;
+      --gold-dark: #D4A017;
+      --warm-white: #FBF6E6;
+      --muted-green: #BCCBBD;
+      --whatsapp: #25D366;
+      --font-heading: 'Playfair Display', Georgia, serif;
+      --font-body: 'DM Sans', sans-serif;
+      --radius-sm: 8px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --radius-full: 9999px;
+      --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.4);
+      --shadow-gold: 0 8px 25px rgba(244, 196, 48, 0.22);
+      --transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      --header-height: 68px;
+      --cat-bar-height: 58px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: var(--font-body);
+      background-color: var(--forest-green);
+      color: var(--warm-white);
+      line-height: 1.6;
+      overflow-x: hidden;
+      padding-bottom: 72px;
+      -webkit-font-smoothing: antialiased;
+    }
+    @media (min-width: 769px) { body { padding-bottom: 0; } }
+    body.no-scroll { overflow: hidden; }
+    img { max-width: 100%; display: block; }
+    button, input { font-family: inherit; outline: none; border: none; background: none; color: inherit; }
+    button { cursor: pointer; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: var(--deeper-green); }
+    ::-webkit-scrollbar-thumb { background: var(--gold-dark); border-radius: 4px; }
+
+    /* ==========================================================================
+       2. UTILITIES & BUTTONS
+       ========================================================================== */
+    .container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 16px; }
+    .gold-text { color: var(--gold); }
+    .section-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(244, 196, 48, 0.12); border: 1px solid rgba(244, 196, 48, 0.35);
+      color: var(--gold); font-size: 0.78rem; font-weight: 600;
+      letter-spacing: 1.6px; text-transform: uppercase;
+      padding: 5px 14px; border-radius: var(--radius-full); margin-bottom: 12px;
+    }
+    .section-title {
+      font-family: var(--font-heading);
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      font-weight: 700; line-height: 1.2; margin-bottom: 12px;
+    }
+    .section-subtitle { color: var(--muted-green); font-size: 0.98rem; max-width: 580px; margin: 0 auto 28px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 24px; border-radius: var(--radius-full);
+      font-weight: 600; font-size: 0.92rem; transition: var(--transition); white-space: nowrap;
+    }
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold) 0%, #E5B01C 100%);
+      color: var(--forest-green); box-shadow: var(--shadow-gold);
+    }
+    .btn-gold:hover { transform: translateY(-2px); filter: brightness(1.06); }
+    .btn-outline {
+      border: 1.5px solid rgba(244, 196, 48, 0.55); color: var(--warm-white);
+      background: rgba(7, 42, 24, 0.6);
+    }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+    .btn-whatsapp { background: var(--whatsapp); color: #fff; box-shadow: 0 6px 20px rgba(37, 211, 102, 0.3); }
+    .btn-whatsapp:hover { background: #20ba59; transform: translateY(-2px); }
+
+    /* ==========================================================================
+       3. TOP NAVIGATION BAR
+       ========================================================================== */
+    .navbar {
+      position: fixed; top: 0; left: 0; width: 100%;
+      height: var(--header-height); z-index: 1000;
+      background: rgba(7, 42, 24, 0.94); backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(244, 196, 48, 0.18);
+      transition: var(--transition);
+    }
+    .nav-container { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .brand-logo { display: flex; align-items: center; gap: 10px; }
+    .logo-emblem {
+      width: 42px; height: 42px; border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #164F31, var(--forest-green));
+      border: 2px solid var(--gold);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-heading); font-weight: 800; font-size: 0.95rem; color: var(--gold);
+      box-shadow: 0 0 12px rgba(244, 196, 48, 0.25); flex-shrink: 0;
+    }
+    .logo-text { display: flex; flex-direction: column; line-height: 1.1; }
+    .brand-main { font-family: var(--font-heading); font-weight: 700; font-size: 1.05rem; }
+    .brand-sub { font-size: 0.64rem; text-transform: uppercase; letter-spacing: 1.8px; color: var(--gold); font-weight: 600; }
+
+    .nav-links { display: flex; align-items: center; gap: 26px; }
+    .nav-links a { font-size: 0.9rem; font-weight: 500; position: relative; padding: 4px 0; }
+    .nav-links a:hover, .nav-links a.active { color: var(--gold); }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 2px;
+      background: var(--gold); transition: width 0.25s ease;
+    }
+    .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .cart-btn {
+      position: relative; display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(244, 196, 48, 0.15); border: 1px solid rgba(244, 196, 48, 0.45);
+      color: var(--gold); padding: 8px 14px; border-radius: var(--radius-full);
+      font-weight: 600; font-size: 0.86rem; transition: var(--transition);
+    }
+    .cart-btn:hover { background: var(--gold); color: var(--forest-green); }
+    .cart-badge {
+      background: var(--gold); color: var(--forest-green);
+      font-size: 0.72rem; font-weight: 800; min-width: 20px; height: 20px;
+      border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
+      padding: 0 5px; transition: transform 0.2s ease;
+    }
+    .cart-btn:hover .cart-badge { background: var(--forest-green); color: var(--gold); }
+    .cart-badge.pop { transform: scale(1.35); }
+    .mobile-menu-btn {
+      display: none; width: 38px; height: 38px; border-radius: 50%;
+      border: 1px solid rgba(244, 196, 48, 0.35);
+      align-items: center; justify-content: center; color: var(--gold);
+    }
+
+    .mobile-nav {
+      position: fixed; top: var(--header-height); left: 0; width: 100%;
+      background: var(--deeper-green); border-bottom: 1px solid rgba(244, 196, 48, 0.25);
+      padding: 12px 20px 20px; display: flex; flex-direction: column; gap: 6px;
+      transform: translateY(-130%); transition: var(--transition); z-index: 999;
+    }
+    .mobile-nav.open { transform: translateY(0); }
+    .mobile-nav a { padding: 11px 12px; border-radius: var(--radius-sm); font-weight: 500; }
+    .mobile-nav a:hover { background: rgba(244, 196, 48, 0.12); color: var(--gold); }
+
+    /* ==========================================================================
+       4. HERO SECTION
+       ========================================================================== */
+    .hero {
+      padding: calc(var(--header-height) + 32px) 0 42px;
+      background:
+        radial-gradient(circle at 85% 20%, rgba(244, 196, 48, 0.15) 0%, transparent 45%),
+        linear-gradient(160deg, var(--forest-green) 0%, var(--deeper-green) 100%);
+      position: relative; overflow: hidden;
+    }
+    .hero-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; align-items: center; gap: 32px; }
+    .hero-title { font-family: var(--font-heading); font-size: clamp(2.1rem, 4.8vw, 3.5rem); font-weight: 800; line-height: 1.14; margin-bottom: 14px; }
+    .hero-title span { color: var(--gold); font-style: italic; }
+    .hero-desc { color: var(--muted-green); font-size: 1rem; max-width: 480px; margin-bottom: 24px; }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
+    .hero-highlights { display: flex; flex-wrap: wrap; gap: 18px; padding-top: 18px; border-top: 1px solid rgba(244, 196, 48, 0.18); }
+    .highlight-item { display: flex; align-items: center; gap: 8px; font-size: 0.84rem; color: var(--warm-white); }
+    .highlight-item svg { color: var(--gold); flex-shrink: 0; }
+
+    .hero-visual { display: flex; justify-content: center; position: relative; }
+    .hero-main-frame {
+      width: 100%; max-width: 360px; aspect-ratio: 1/1; border-radius: 50%;
+      padding: 8px; background: linear-gradient(135deg, var(--gold), rgba(244, 196, 48, 0.15), var(--gold-dark));
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55);
+    }
+    .hero-main-frame img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; border: 3px solid var(--forest-green); }
+
+    /* ==========================================================================
+       5. CHEEZIOUS-STYLE STICKY CATEGORY SCROLLER & MENU SECTIONS
+       ========================================================================== */
+    .menu-sticky-wrapper {
+      position: sticky;
+      top: var(--header-height);
+      z-index: 900;
+      background: rgba(4, 27, 15, 0.96);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid rgba(244, 196, 48, 0.18);
+      border-bottom: 1px solid rgba(244, 196, 48, 0.25);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+    }
+
+    .menu-controls-row {
+      display: flex; align-items: center; gap: 10px;
+      padding: 8px 0;
+    }
+
+    .search-box {
+      position: relative; flex: 0 0 190px;
+    }
+    .search-box input {
+      width: 100%; padding: 8px 12px 8px 32px;
+      background: rgba(17, 70, 43, 0.65);
+      border: 1px solid rgba(244, 196, 48, 0.28);
+      border-radius: var(--radius-full);
+      font-size: 0.82rem; color: var(--warm-white);
+    }
+    .search-box input::placeholder { color: var(--muted-green); }
+    .search-box svg { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: var(--gold); width: 14px; height: 14px; }
+
+    /* Horizontal Category Pill Bar */
+    .category-scroll-bar {
+      display: flex; align-items: center; gap: 8px;
+      overflow-x: auto; padding: 4px 0 8px;
+      scrollbar-width: none; -ms-overflow-style: none;
+      flex: 1;
+    }
+    .category-scroll-bar::-webkit-scrollbar { display: none; }
+
+    .cat-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 7px 16px; border-radius: var(--radius-full);
+      background: rgba(17, 70, 43, 0.65);
+      border: 1px solid rgba(244, 196, 48, 0.22);
+      color: var(--muted-green); font-weight: 600; font-size: 0.84rem;
+      white-space: nowrap; transition: var(--transition);
+    }
+    .cat-pill:hover { color: var(--warm-white); border-color: var(--gold); }
+    .cat-pill.active {
+      background: var(--gold); color: var(--forest-green);
+      border-color: var(--gold); font-weight: 700;
+      box-shadow: 0 4px 14px rgba(244, 196, 48, 0.3);
+    }
+
+    /* Continuous Scrollable Menu Sections */
+    .menu-scroll-container {
+      background: linear-gradient(180deg, var(--deeper-green) 0%, var(--forest-green) 100%);
+      padding: 18px 0 50px;
+      min-height: 80vh;
+    }
+
+    .menu-category-section {
+      margin-bottom: 38px;
+      scroll-margin-top: calc(var(--header-height) + 96px);
+    }
+
+    .category-header-row {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(244, 196, 48, 0.18);
+    }
+
+    .category-heading {
+      font-family: var(--font-heading);
+      font-size: 1.55rem; color: var(--gold);
+      display: flex; align-items: center; gap: 8px;
+    }
+    .category-heading::before {
+      content: ''; width: 6px; height: 22px; border-radius: 4px;
+      background: var(--gold); display: inline-block;
+    }
+
+    .category-count-badge {
+      font-size: 0.8rem; color: var(--muted-green);
+      background: rgba(17, 70, 43, 0.6);
+      padding: 3px 10px; border-radius: var(--radius-full);
+      border: 1px solid rgba(244, 196, 48, 0.18);
+    }
+
+    /* Product Grid — Cheezious-style clean 2-column on mobile, 4-column on desktop */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 16px;
+    }
+
+    .product-card {
+      background: linear-gradient(165deg, rgba(17, 70, 43, 0.85) 0%, rgba(9, 46, 27, 0.95) 100%);
+      border: 1px solid rgba(244, 196, 48, 0.2);
+      border-radius: var(--radius-md);
+      overflow: hidden; display: flex; flex-direction: column;
+      transition: var(--transition); cursor: pointer;
+    }
+    .product-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--gold);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
+    }
+
+    .card-img-wrap {
+      position: relative; width: 100%; aspect-ratio: 4/3;
+      overflow: hidden; background: var(--deeper-green);
+    }
+    .card-img-wrap img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 0.45s ease;
+    }
+    .product-card:hover .card-img-wrap img { transform: scale(1.06); }
+
+    .card-tag {
+      position: absolute; top: 10px; left: 10px;
+      background: rgba(4, 27, 15, 0.85);
+      border: 1px solid rgba(244, 196, 48, 0.5);
+      color: var(--gold); font-size: 0.68rem; font-weight: 700;
+      padding: 3px 9px; border-radius: var(--radius-full);
+      text-transform: uppercase; letter-spacing: 0.5px;
+    }
+
+    .card-body { padding: 14px; display: flex; flex-direction: column; flex: 1; }
+    .card-title { font-family: var(--font-heading); font-size: 1.06rem; font-weight: 700; margin-bottom: 4px; line-height: 1.25; }
+    .card-desc {
+      font-size: 0.8rem; color: var(--muted-green); margin-bottom: 12px;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+      overflow: hidden; flex: 1;
+    }
+    .card-footer {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; padding-top: 10px;
+      border-top: 1px solid rgba(244, 196, 48, 0.12);
+    }
+    .card-price { font-family: var(--font-heading); font-size: 1.08rem; font-weight: 700; color: var(--gold); }
+    .card-price small { display: block; font-family: var(--font-body); font-size: 0.7rem; color: var(--muted-green); font-weight: 400; line-height: 1.1; }
+
+    .card-add-btn {
+      background: rgba(244, 196, 48, 0.16);
+      border: 1px solid rgba(244, 196, 48, 0.45);
+      color: var(--gold); padding: 7px 13px;
+      border-radius: var(--radius-full); font-size: 0.8rem; font-weight: 700;
+      transition: var(--transition);
+    }
+    .product-card:hover .card-add-btn, .card-add-btn:hover {
+      background: var(--gold); color: var(--forest-green);
+    }
+
+    /* ==========================================================================
+       6. ABOUT, CONTACT & FOOTER
+       ========================================================================== */
+    .about-section {
+      padding: 60px 0; background: var(--forest-green);
+      border-top: 1px solid rgba(244, 196, 48, 0.14);
+    }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items: center; }
+    .about-text p { color: var(--muted-green); font-size: 1rem; margin-bottom: 16px; line-height: 1.75; }
+    .about-quote {
+      border-left: 3px solid var(--gold); padding-left: 16px;
+      font-family: var(--font-heading); font-style: italic;
+      color: var(--warm-white); font-size: 1.08rem; margin: 18px 0;
+    }
+    .about-image-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .about-img-card { border-radius: var(--radius-md); overflow: hidden; border: 1.5px solid rgba(244, 196, 48, 0.3); aspect-ratio: 1/1; }
+    .about-img-card img { width: 100%; height: 100%; object-fit: cover; }
+
+    .contact-section {
+      padding: 60px 0 70px;
+      background: linear-gradient(180deg, var(--forest-green) 0%, var(--deeper-green) 100%);
+      border-top: 1px solid rgba(244, 196, 48, 0.14);
+    }
+    .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; margin-bottom: 28px; }
+    .contact-card {
+      background: rgba(17, 70, 43, 0.55); border: 1px solid rgba(244, 196, 48, 0.24);
+      border-radius: var(--radius-md); padding: 22px 18px; text-align: center;
+    }
+    .contact-icon {
+      width: 46px; height: 46px; border-radius: 50%;
+      background: rgba(244, 196, 48, 0.14); color: var(--gold);
+      display: inline-flex; align-items: center; justify-content: center; margin-bottom: 10px;
+    }
+    .contact-card h4 { font-family: var(--font-heading); font-size: 1.08rem; color: var(--gold); margin-bottom: 6px; }
+    .contact-card p { font-size: 0.9rem; color: var(--warm-white); }
+    .contact-card small { display: block; margin-top: 5px; color: var(--muted-green); font-size: 0.78rem; }
+    .contact-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+
+    .footer {
+      background: #031209; border-top: 1px solid rgba(244, 196, 48, 0.2);
+      padding: 26px 0; text-align: center; color: var(--muted-green); font-size: 0.85rem;
+    }
+    .footer-tagline { font-family: var(--font-heading); color: var(--gold); letter-spacing: 2.5px; text-transform: uppercase; font-size: 0.82rem; margin-bottom: 6px; }
+
+    /* ==========================================================================
+       7. PRODUCT DETAIL MODAL, CART DRAWER & MOBILE BAR
+       ========================================================================== */
+    .modal-overlay {
+      position: fixed; inset: 0; background: rgba(2, 14, 8, 0.82);
+      backdrop-filter: blur(5px); z-index: 2000;
+      display: flex; align-items: center; justify-content: center; padding: 14px;
+      opacity: 0; pointer-events: none; transition: opacity 0.24s ease;
+    }
+    .modal-overlay.active { opacity: 1; pointer-events: auto; }
+    .product-modal {
+      background: linear-gradient(170deg, var(--dark-green) 0%, var(--deeper-green) 100%);
+      border: 1.5px solid rgba(244, 196, 48, 0.45);
+      border-radius: var(--radius-lg); width: 100%; max-width: 680px;
+      max-height: 90vh; overflow-y: auto; position: relative;
+      transform: translateY(16px) scale(0.97); transition: transform 0.25s ease;
+    }
+    .modal-overlay.active .product-modal { transform: translateY(0) scale(1); }
+    .modal-close {
+      position: absolute; top: 12px; right: 12px; width: 34px; height: 34px;
+      border-radius: 50%; background: rgba(4, 27, 15, 0.85);
+      border: 1px solid rgba(244, 196, 48, 0.45); color: var(--gold);
+      display: flex; align-items: center; justify-content: center; z-index: 5;
+    }
+    .modal-grid { display: grid; grid-template-columns: 0.95fr 1.05fr; }
+    .modal-img-wrap { min-height: 240px; background: var(--deeper-green); }
+    .modal-img-wrap img { width: 100%; height: 100%; object-fit: cover; }
+    .modal-content { padding: 22px 20px; display: flex; flex-direction: column; }
+    .modal-cat { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 1.4px; color: var(--gold); font-weight: 700; margin-bottom: 4px; }
+    .modal-title { font-family: var(--font-heading); font-size: 1.5rem; line-height: 1.2; margin-bottom: 8px; }
+    .modal-price { font-family: var(--font-heading); font-size: 1.4rem; font-weight: 700; color: var(--gold); margin-bottom: 10px; }
+    .modal-desc { font-size: 0.9rem; color: var(--muted-green); margin-bottom: 16px; line-height: 1.6; }
+
+    .options-box {
+      background: rgba(7, 42, 24, 0.78); border: 1px solid rgba(244, 196, 48, 0.22);
+      border-radius: var(--radius-sm); padding: 12px; margin-bottom: 16px;
+    }
+    .options-label { font-size: 0.82rem; font-weight: 700; color: var(--gold); margin-bottom: 8px; display: block; }
+    .option-row { display: flex; flex-direction: column; gap: 7px; }
+    .option-item {
+      display: flex; align-items: center; gap: 8px; padding: 8px 10px;
+      border-radius: var(--radius-sm); background: rgba(17, 70, 43, 0.45);
+      border: 1px solid rgba(244, 196, 48, 0.18); cursor: pointer; font-size: 0.86rem;
+    }
+    .option-item:has(input:checked) { border-color: var(--gold); background: rgba(244, 196, 48, 0.14); }
+    .option-item input { accent-color: var(--gold); width: 15px; height: 15px; }
+
+    .modal-actions-row { display: flex; align-items: center; gap: 12px; margin-top: auto; }
+    .qty-control {
+      display: inline-flex; align-items: center;
+      background: rgba(7, 42, 24, 0.9); border: 1px solid rgba(244, 196, 48, 0.35);
+      border-radius: var(--radius-full); padding: 3px;
+    }
+    .qty-btn { width: 32px; height: 32px; border-radius: 50%; font-size: 1.05rem; font-weight: 700; color: var(--gold); }
+    .qty-val { min-width: 28px; text-align: center; font-weight: 700; }
+    .modal-add-btn { flex: 1; padding: 12px 16px; }
+
+    /* Cart Drawer */
+    .cart-overlay {
+      position: fixed; inset: 0; background: rgba(2, 14, 8, 0.75);
+      z-index: 2500; opacity: 0; pointer-events: none; transition: opacity 0.24s ease;
+    }
+    .cart-overlay.active { opacity: 1; pointer-events: auto; }
+    .cart-drawer {
+      position: fixed; top: 0; right: 0; width: 100%; max-width: 400px;
+      height: 100dvh; background: linear-gradient(180deg, var(--dark-green) 0%, var(--deeper-green) 100%);
+      border-left: 1.5px solid rgba(244, 196, 48, 0.35); z-index: 2600;
+      display: flex; flex-direction: column; transform: translateX(105%);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .cart-drawer.open { transform: translateX(0); }
+    .cart-header {
+      padding: 18px 18px 14px; border-bottom: 1px solid rgba(244, 196, 48, 0.2);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .cart-header h3 { font-family: var(--font-heading); font-size: 1.3rem; color: var(--gold); display: flex; align-items: center; gap: 8px; }
+    .cart-close { width: 34px; height: 34px; border-radius: 50%; background: rgba(244, 196, 48, 0.14); color: var(--gold); }
+    .cart-items { flex: 1; overflow-y: auto; padding: 14px 18px; display: flex; flex-direction: column; gap: 12px; }
+    .cart-empty { text-align: center; margin: auto; color: var(--muted-green); }
+    .cart-empty h4 { font-family: var(--font-heading); color: var(--warm-white); font-size: 1.15rem; margin: 8px 0 4px; }
+    .cart-item {
+      display: flex; gap: 10px; background: rgba(17, 70, 43, 0.55);
+      border: 1px solid rgba(244, 196, 48, 0.2); border-radius: var(--radius-sm); padding: 9px; align-items: center;
+    }
+    .cart-item-img { width: 56px; height: 56px; border-radius: var(--radius-sm); object-fit: cover; flex-shrink: 0; }
+    .cart-item-info { flex: 1; min-width: 0; }
+    .cart-item-title { font-weight: 700; font-size: 0.88rem; }
+    .cart-item-opt { font-size: 0.74rem; color: var(--gold); display: block; }
+    .cart-item-price { font-size: 0.8rem; color: var(--muted-green); }
+    .cart-item-controls { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; }
+    .mini-qty { display: inline-flex; align-items: center; background: var(--deeper-green); border: 1px solid rgba(244, 196, 48, 0.3); border-radius: var(--radius-full); padding: 2px; }
+    .mini-qty button { width: 22px; height: 22px; color: var(--gold); font-weight: 700; }
+    .mini-qty span { font-size: 0.8rem; font-weight: 700; min-width: 20px; text-align: center; }
+    .remove-item-btn { font-size: 0.72rem; color: #ff8c82; text-decoration: underline; }
+    .cart-footer { padding: 16px 18px 20px; border-top: 1px solid rgba(244, 196, 48, 0.22); background: rgba(4, 27, 15, 0.92); }
+    .cart-total-row { display: flex; justify-content: space-between; margin-bottom: 12px; font-weight: 700; font-size: 1.05rem; }
+    .cart-total-row span:last-child { color: var(--gold); font-family: var(--font-heading); font-size: 1.3rem; }
+    .checkout-wa-btn { width: 100%; padding: 14px; font-size: 0.96rem; }
+
+    /* Floating & Mobile Bar */
+    .floating-wa {
+      position: fixed; bottom: 80px; right: 16px; width: 50px; height: 50px; border-radius: 50%;
+      background: var(--whatsapp); color: #fff; display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 8px 22px rgba(37, 211, 102, 0.45); z-index: 900;
+    }
+    @media (min-width: 769px) { .floating-wa { bottom: 20px; right: 20px; } }
+
+    .back-to-top {
+      position: fixed; bottom: 80px; left: 16px; width: 42px; height: 42px; border-radius: 50%;
+      background: rgba(13, 58, 35, 0.92); border: 1px solid var(--gold); color: var(--gold);
+      display: flex; align-items: center; justify-content: center; z-index: 900;
+      opacity: 0; pointer-events: none; transition: var(--transition);
+    }
+    @media (min-width: 769px) { .back-to-top { bottom: 20px; left: 20px; } }
+    .back-to-top.visible { opacity: 1; pointer-events: auto; }
+
+    .mobile-bottom-bar {
+      position: fixed; bottom: 0; left: 0; width: 100%;
+      background: linear-gradient(90deg, var(--dark-green), var(--deeper-green));
+      border-top: 1.5px solid var(--gold); padding: 9px 16px;
+      display: flex; align-items: center; justify-content: space-between; z-index: 950;
+    }
+    @media (min-width: 769px) { .mobile-bottom-bar { display: none; } }
+    .mobile-bar-info { display: flex; flex-direction: column; }
+    .mobile-bar-info span { font-size: 0.72rem; color: var(--muted-green); }
+    .mobile-bar-info strong { color: var(--gold); font-size: 0.98rem; }
+    .mobile-bar-btn {
+      background: var(--gold); color: var(--forest-green);
+      padding: 8px 16px; border-radius: var(--radius-full);
+      font-weight: 700; font-size: 0.84rem; display: flex; align-items: center; gap: 6px;
+    }
+
+    .toast-container { position: fixed; top: 78px; right: 16px; z-index: 3000; display: flex; flex-direction: column; gap: 8px; pointer-events: none; }
+    .toast {
+      background: var(--deeper-green); border: 1px solid var(--gold); color: var(--warm-white);
+      padding: 10px 15px; border-radius: var(--radius-sm); box-shadow: var(--shadow-md);
+      display: flex; align-items: center; gap: 8px; font-size: 0.85rem;
+      animation: slideInRight 0.28s ease forwards;
+    }
+    .toast svg { color: var(--gold); flex-shrink: 0; }
+
+    @keyframes slideInRight {
+      from { opacity: 0; transform: translateX(35px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: 1fr; text-align: center; gap: 24px; }
+      .hero-desc { margin: 0 auto 20px; }
+      .hero-cta, .hero-highlights { justify-content: center; }
+      .hero-main-frame { max-width: 260px; }
+      .about-grid { grid-template-columns: 1fr; }
+      .modal-grid { grid-template-columns: 1fr; }
+      .modal-img-wrap { height: 200px; min-height: 200px; }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .mobile-menu-btn { display: flex; }
+      .cart-btn span.cart-label { display: none; }
+      .search-box { flex: 0 0 145px; }
+      .menu-controls-row { padding: 6px 0; }
+      .product-grid { grid-template-columns: repeat(2, 1fr); gap: 11px; }
+      .card-body { padding: 10px; }
+      .card-title { font-size: 0.94rem; }
+      .card-desc { font-size: 0.74rem; margin-bottom: 8px; }
+      .card-price { font-size: 0.96rem; }
+      .card-add-btn { padding: 6px 9px; font-size: 0.74rem; }
+      .category-heading { font-size: 1.25rem; }
+      .toast-container { left: 12px; right: 12px; }
+    }
+
+    /* ===== Mobile-first fixes ===== */
+    .menu-anchor { position: relative; top: calc(-1 * var(--header-height)); }
+    .category-scroll-bar { position: relative; min-width: 0; }
+    .mobile-bar-actions { display: flex; align-items: center; gap: 10px; }
+    .mobile-bar-wa { width: 44px; height: 44px; border-radius: 50%; background: var(--whatsapp); color: #fff; display: flex; align-items: center; justify-content: center; }
+
+    @media (max-width: 768px) {
+      :root { --header-height: 60px; }
+      html { -webkit-tap-highlight-color: transparent; }
+      body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
+      .logo-emblem { width: 38px; height: 38px; font-size: .85rem; }
+      .cart-btn, .mobile-menu-btn { min-width: 44px; height: 44px; justify-content: center; }
+      .mobile-nav { visibility: hidden; }
+      .mobile-nav.open { visibility: visible; }
+      .mobile-nav a { padding: 14px 12px; }
+
+      .hero { padding: calc(var(--header-height) + 20px) 0 28px; }
+      .hero-title { font-size: clamp(2rem, 9vw, 2.6rem); }
+      .hero-cta { flex-wrap: nowrap; }
+      .hero-cta .btn { flex: 1; min-height: 48px; padding: 12px 14px; }
+      .hero-highlights { flex-direction: column; align-items: center; gap: 8px; }
+      .hero-main-frame { max-width: min(240px, 68vw); }
+
+      .menu-controls-row { flex-direction: column; align-items: stretch; gap: 8px; padding: 10px 0 4px; }
+      .search-box { flex: none; width: 100%; }
+      .search-box input { font-size: 16px; padding: 10px 14px 10px 36px; }
+      .search-box svg { left: 13px; }
+      .category-scroll-bar { flex: none; width: 100%; }
+      .cat-pill { min-height: 40px; }
+      .menu-category-section { scroll-margin-top: calc(var(--header-height) + 120px); margin-bottom: 28px; }
+
+      /* food-app style list cards */
+      .product-grid { grid-template-columns: 1fr; gap: 12px; }
+      .product-card { flex-direction: row; min-height: 136px; }
+      .product-card:hover { transform: none; }
+      .product-card:active { border-color: var(--gold); transform: scale(.99); }
+      .card-img-wrap { width: 36%; max-width: 160px; flex-shrink: 0; aspect-ratio: auto; }
+      .card-img-wrap img { position: absolute; inset: 0; }
+      .card-tag { top: 7px; left: 7px; font-size: .58rem; padding: 2px 7px; }
+      .card-body { padding: 12px; min-width: 0; }
+      .card-title { font-size: 1rem; }
+      .card-desc { font-size: .78rem; flex: 0 0 auto; }
+      .card-footer { margin-top: auto; }
+      .card-price { font-size: 1.02rem; }
+      .card-add-btn { min-height: 40px; padding: 8px 16px; font-size: .84rem; flex-shrink: 0; }
+
+      .about-section, .contact-section { padding: 40px 0; }
+      .contact-actions .btn { width: 100%; min-height: 50px; }
+
+      /* product popup becomes a bottom sheet */
+      .modal-overlay { align-items: flex-end; padding: 0; }
+      .product-modal { max-height: 92dvh; border-radius: 22px 22px 0 0; overscroll-behavior: contain; }
+      .modal-grid { display: block; }
+      .modal-img-wrap { height: 210px; }
+      .modal-close { width: 44px; height: 44px; }
+      .option-item { min-height: 46px; }
+      .modal-actions-row { position: sticky; bottom: 0; background: var(--deeper-green); margin: 0 -20px -22px; padding: 12px 20px calc(16px + env(safe-area-inset-bottom)); }
+      .qty-btn { width: 42px; height: 42px; }
+      .modal-add-btn { min-height: 48px; }
+
+      .cart-drawer { max-width: 100%; }
+      .cart-close { width: 44px; height: 44px; }
+      .cart-items { overscroll-behavior: contain; }
+      .mini-qty button { width: 34px; height: 34px; }
+      .remove-item-btn { padding: 6px 0; }
+      .cart-footer { padding-bottom: calc(20px + env(safe-area-inset-bottom)); }
+      .checkout-wa-btn { min-height: 52px; }
+
+      .mobile-bottom-bar { padding-bottom: calc(9px + env(safe-area-inset-bottom)); }
+      .floating-wa { display: none; }
+      .back-to-top { bottom: calc(80px + env(safe-area-inset-bottom)); left: auto; right: 14px; }
+      .toast-container { top: 68px; }
+    }
+    .location-btn { width: 100%; min-height: 48px; }
+    .location-note { display: block; text-align: center; color: var(--muted-green); font-size: 0.75rem; margin: 6px 0 10px; }
+  </style>
+  <script>
+    // Local image missing? Try the original online copy, then the fallback.
+    function imgFallback(el) {
+      var step = Number(el.dataset.step || 0);
+      el.dataset.step = step + 1;
+      if (step === 0 && el.dataset.remote) el.src = el.dataset.remote;
+      else if (step <= 1) el.src = 'images/fallback.jpg';
+      else el.onerror = null;
+    }
+  </script>
+</head>
+<body>
+
+  <!-- ========================================================================
+       TOP NAVIGATION BAR
+       ======================================================================== -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="#home" class="brand-logo">
+        <div class="logo-emblem">FCC</div>
+        <div class="logo-text">
+          <span class="brand-main">Fresh Cravings</span>
+          <span class="brand-sub">Cafe</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#home" class="active">Home</a>
+        <a href="#menu">Our Menu</a>
+        <a href="#about">About Us</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="cart-btn" id="openCartBtn" aria-label="Open Cart">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+          </svg>
+          <span class="cart-label">Cart</span>
+          <span class="cart-badge" id="cartCount">0</span>
+        </button>
+
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="mobile-nav" id="mobileNav">
+    <a href="#home">Home</a>
+    <a href="#menu">Our Menu</a>
+    <a href="#about">About Us</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <!-- ========================================================================
+       HERO SECTION
+       ======================================================================== -->
+  <section class="hero" id="home">
+    <div class="container hero-grid">
+      <div>
+        <div class="section-badge">★ Fresh Cravings Cafe • Lahore</div>
+        <h1 class="hero-title">Freshly Crafted. <span>Always Delicious.</span></h1>
+        <p class="hero-desc">Serving fresh, delicious food with quality ingredients and great taste. Crafted hot to satisfy your cravings.</p>
+        <div class="hero-cta">
+          <a href="#menu" class="btn btn-gold">Explore Menu →</a>
+          <a href="https://wa.me/923024413696?text=Hello%20Fresh%20Cravings%20Cafe!%20I%20would%20like%20to%20place%20an%20order." target="_blank" rel="noopener" class="btn btn-outline">Order Now</a>
+        </div>
+        <div class="hero-highlights">
+          <div class="highlight-item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            Open Daily 5:00 PM – 2:00 AM
+          </div>
+          <div class="highlight-item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+            Home Delivery Available
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-main-frame">
+          <img src="images/hero-burger.jpg" data-remote="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTJXjPzsaDeLggK8KMe6M9efjF0PM9JAoYg1wJk8E13Gg&s=10" onerror="imgFallback(this)" alt="Fresh Cravings Cafe Burger" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       CHEEZIOUS-STYLE STICKY CATEGORY SCROLLER
+       ======================================================================== -->
+  <div id="menu" class="menu-anchor"></div>
+  <div class="menu-sticky-wrapper" id="menuBar">
+    <div class="container">
+      <div class="menu-controls-row">
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" id="searchInput" placeholder="Search menu..." aria-label="Search menu" />
+        </div>
+        <div class="category-scroll-bar" id="categoryScrollBar" role="tablist"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       CONTINUOUS SCROLLABLE MENU CATEGORIES
+       ======================================================================== -->
+  <main class="menu-scroll-container">
+    <div class="container" id="menuSectionsContainer"></div>
+  </main>
+
+  <!-- ========================================================================
+       ABOUT SECTION
+       ======================================================================== -->
+  <section class="about-section" id="about">
+    <div class="container about-grid">
+      <div class="about-text">
+        <div class="section-badge">Our Story</div>
+        <h2 class="section-title">Crafted Fresh, <span class="gold-text">Served Hot</span></h2>
+        <p>At Fresh Cravings Cafe, we believe great food starts with fresh ingredients, delicious flavours, and a passion for serving our customers. From burgers and shawarma to sandwiches and desserts, we bring you freshly crafted food made to satisfy your cravings.</p>
+        <div class="about-quote">“Every bite is crafted fresh in our kitchen and served hot — because your cravings deserve the best.”</div>
+        <p>Located in Eden Lane Villas 2, Lahore, we are open daily from 5:00 PM to 2:00 AM for dine-in, takeaway, and home delivery.</p>
+      </div>
+      <div class="about-image-grid">
+        <div class="about-img-card">
+          <img src="images/about-shawarma.jpg" data-remote="https://images.unsplash.com/photo-1529006557810-274b9b2fc783?auto=format&fit=crop&w=600&q=80" onerror="imgFallback(this)" alt="Shawarma" loading="lazy" />
+        </div>
+        <div class="about-img-card">
+          <img src="images/about-samosas.jpg" data-remote="https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=600&q=80" onerror="imgFallback(this)" alt="Samosas" loading="lazy" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       CONTACT & LOCATION SECTION
+       ======================================================================== -->
+  <section class="contact-section" id="contact">
+    <div class="container" style="text-align: center;">
+      <div class="section-badge">Visit or Order</div>
+      <h2 class="section-title">Find <span class="gold-text">Fresh Cravings Cafe</span></h2>
+      <p class="section-subtitle">Open late every day. Tap below to open our exact Google Maps location or order directly on WhatsApp.</p>
+
+      <div class="contact-grid">
+        <div class="contact-card">
+          <div class="contact-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <h4>Location</h4>
+          <p>H #52, Eden Lane Villas 2,<br />Lahore, Pakistan</p>
+          <small>Exact Google Maps pin available</small>
+        </div>
+
+        <div class="contact-card">
+          <div class="contact-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <h4>Opening Hours</h4>
+          <p>Open Daily<br />5:00 PM – 2:00 AM</p>
+          <small>Late-night cravings welcome</small>
+        </div>
+
+        <div class="contact-card">
+          <div class="contact-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+          </div>
+          <h4>Home Delivery</h4>
+          <p>Available Daily<br />Fast WhatsApp Ordering</p>
+          <small>Freshly packed &amp; hot</small>
+        </div>
+
+        <div class="contact-card">
+          <div class="contact-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </div>
+          <h4>WhatsApp Orders</h4>
+          <p>0302-4413696</p>
+          <small>Click below to chat</small>
+        </div>
+      </div>
+
+      <div class="contact-actions">
+        <a href="https://wa.me/923024413696?text=Hello%20Fresh%20Cravings%20Cafe!%20I%20would%20like%20to%20place%20an%20order." target="_blank" rel="noopener" class="btn btn-whatsapp">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+          Order on WhatsApp
+        </a>
+        <a href="https://share.google/Khxri99P2cq46cXzh" target="_blank" rel="noopener" class="btn btn-outline">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Open Google Maps Location
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-tagline">FRESH CRAVINGS CAFE • ALWAYS</div>
+      <p>© <span id="year"></span> Fresh Cravings Cafe (FCC). Crafted Fresh. Served Hot.</p>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       PRODUCT DETAIL MODAL
+       ======================================================================== -->
+  <div class="modal-overlay" id="productModalOverlay" role="dialog" aria-modal="true">
+    <div class="product-modal">
+      <button class="modal-close" id="modalCloseBtn" aria-label="Close">✕</button>
+      <div class="modal-grid">
+        <div class="modal-img-wrap">
+          <img id="modalImg" src="" alt="" />
+        </div>
+        <div class="modal-content">
+          <span class="modal-cat" id="modalCategory"></span>
+          <h3 class="modal-title" id="modalTitle"></h3>
+          <div class="modal-price" id="modalPrice"></div>
+          <p class="modal-desc" id="modalDesc"></p>
+
+          <div class="options-box" id="modalOptionsBox" style="display: none;">
+            <span class="options-label" id="modalOptionsLabel"></span>
+            <div class="option-row" id="modalOptionsRow"></div>
+          </div>
+
+          <div class="modal-actions-row">
+            <div class="qty-control">
+              <button class="qty-btn" id="modalQtyMinus">−</button>
+              <span class="qty-val" id="modalQtyVal">1</span>
+              <button class="qty-btn" id="modalQtyPlus">+</button>
+            </div>
+            <button class="btn btn-gold modal-add-btn" id="modalAddToCartBtn">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       SHOPPING CART DRAWER
+       ======================================================================== -->
+  <div class="cart-overlay" id="cartOverlay"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping Cart">
+    <div class="cart-header">
+      <h3>Your Order</h3>
+      <button class="cart-close" id="closeCartBtn">✕</button>
+    </div>
+    <div class="cart-items" id="cartItemsContainer"></div>
+    <div class="cart-footer" id="cartFooter" style="display: none;">
+      <div class="cart-total-row">
+        <span>Total Amount</span>
+        <span id="cartTotalAmount">Rs. 0</span>
+      </div>
+      <button type="button" class="btn btn-outline location-btn" id="locationBtn">📍 Send Your Current Location</button>
+      <small class="location-note" id="locationNote">Tap to attach your location to your WhatsApp order.</small>
+      <button class="btn btn-whatsapp checkout-wa-btn" id="checkoutWhatsAppBtn">Checkout on WhatsApp</button>
+    </div>
+  </aside>
+
+  <!-- Floating Buttons & Mobile Bar -->
+  <a href="https://wa.me/923024413696?text=Hello%20Fresh%20Cravings%20Cafe!%20I%20would%20like%20to%20place%20an%20order." target="_blank" rel="noopener" class="floating-wa" aria-label="WhatsApp">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+  </a>
+
+  <button class="back-to-top" id="backToTopBtn" aria-label="Back to top">↑</button>
+
+  <div class="mobile-bottom-bar">
+    <div class="mobile-bar-info">
+      <span>Order Total</span>
+      <strong id="mobileBarTotal">Rs. 0</strong>
+    </div>
+    <div class="mobile-bar-actions">
+      <a href="https://wa.me/923024413696?text=Hello%20Fresh%20Cravings%20Cafe!%20I%20would%20like%20to%20place%20an%20order." target="_blank" rel="noopener" class="mobile-bar-wa" aria-label="Order on WhatsApp"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
+      <button class="mobile-bar-btn" id="mobileViewCartBtn">View Cart (<span id="mobileBarCount">0</span>)</button>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- ========================================================================
+       JAVASCRIPT LOGIC
+       ======================================================================== -->
+  <script>
+    /* 1. COMPLETE MENU DATA */
+    const MENU_DATA = [
+      // BURGERS
+      { id: 'b1', name: 'Anda Shami Burger', category: 'Burgers', price: 180, image: 'images/anda-shami-burger.jpg', remote: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRtc-AdtGocGUbt0JAh_mJoK-DmPJQwrneJDX6TEWaWG1APvPMTrpPyee04&s=10', description: 'A freshly prepared burger featuring a shami kebab, egg, fresh vegetables, and sauces in a soft bun.', tag: 'Classic', options: null },
+      { id: 'b2', name: 'Double Anda Shami Burger', category: 'Burgers', price: 240, image: 'images/double-anda-shami-burger.jpg', remote: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQrheflqpBSDRqS9G8hPYz3x-NPBlURqL7NRaFBMqY0JA&s=10', description: 'A delicious burger featuring two shami kebab patties with egg, fresh vegetables, and signature sauces in a toasted bun.', tag: 'Double Patty', options: null },
+      { id: 'b3', name: 'Chicken Burger', category: 'Burgers', price: 300, image: 'images/chicken-burger.jpg', remote: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSjPnwaFCoKSflSWEXqL140MzCoky6GZcTxLUSqtDl4zA&s=10', description: 'Crispy seasoned chicken patty layered with fresh lettuce, tomato, and creamy sauces inside a soft bun.', tag: 'Bestseller', options: null },
+      { id: 'b4', name: 'Chicken Shami Burger', category: 'Burgers', price: 330, image: 'images/chicken-shami-burger.jpg', remote: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSrh9wp5CWzc0g30hvPIIRTSUlsbfdruFu2NAHkWTZBbg&s=10', description: 'Flavourful chicken shami kebab served in a fresh bun with crisp vegetables and tangy sauces.', tag: 'Popular', options: null },
+      { id: 'b5', name: 'Chicken Patty Burger', category: 'Burgers', price: 320, image: 'images/chicken-patty-burger.jpg', remote: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRXNki3YEeDhLCyXFs_A4OOxPzaZfAugh57RktnsMKzoQ&s=10', description: 'A grilled chicken patty served in a fresh bun with crisp vegetables and sauces.', tag: 'Customizable', options: { type: 'single', label: 'Customize your burger:', choices: [{ id: 'no_cheese', label: 'No Extra Cheese Slice', price: 0 }, { id: 'add_cheese', label: 'Add Extra Cheese Slice (+Rs. 50)', price: 50 }] } },
+
+      // SHAWARMA
+      { id: 'sh1', name: 'Regular Shawarma', category: 'Shawarma', price: 230, image: 'images/regular-shawarma.jpg', remote: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSVo5ARCcdjOCkHLNmfgsn5NxLjfcBcXTjUo8qfspHM2A&s=10', description: 'Regular-sized wrap filled with flavorful chicken shawarma, fresh vegetables, and creamy sauces.', tag: 'Fresh Wrap', options: null },
+      { id: 'sh2', name: 'Large Shawarma', category: 'Shawarma', price: 300, image: 'images/large-shawarma.jpg', remote: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSSW23W7XTRARSyIydK5GTiGU4JJQNZUAmMKBSXo-mpqQ&s=10', description: 'Generous large wrap packed with seasoned chicken shawarma, fresh salad, and rich sauces.', tag: 'Large Size', options: null },
+      { id: 'sh3', name: 'Chicken Platter (with 2 Pita Bread)', category: 'Shawarma', price: 450, image: 'images/chicken-platter-with-2-pita-bread.jpg', remote: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQLArgWqjVa3Czj2CC1ZaymPv7rGs3qjpocINE451IL-g&s=10', description: 'A satisfying chicken platter served with 2 soft pita breads, fresh salad, and signature sauces.', tag: 'Platter', options: null },
+
+      // SANDWICHES
+      { id: 'sw1', name: 'Chicken Sandwich', category: 'Sandwiches', price: 320, image: 'images/chicken-sandwich.jpg', remote: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSUxEXor3il3NSW_sjM0GsZCSJaT1bYfNk7TRpZplksYaYWIqclfwfr6yjI&s=10', description: 'Fresh bread layered with chicken filling, vegetables, and sauces.', tag: 'Customizable', options: { type: 'single', label: 'Choose Cheese Option:', choices: [{ id: 'no_cheese', label: 'No Extra Cheese', price: 0 }, { id: 'add_cheese', label: 'Add Extra Cheese Slice (+Rs. 50)', price: 50 }] } },
+      { id: 'sw2', name: 'Club Sandwich', category: 'Sandwiches', price: 350, image: 'images/club-sandwich.jpg', remote: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTcKLtBIHy8j4CL8CvjqdqkQPlxeFpD-wi3yy2Wke9sXA&s=10', description: 'A layered sandwich with chicken filling, fresh vegetables, and sauces.', tag: 'Triple Layer', options: { type: 'single', label: 'Choose Cheese Option:', choices: [{ id: 'no_cheese', label: 'No Extra Cheese', price: 0 }, { id: 'add_cheese', label: 'Add Extra Cheese Slice (+Rs. 50)', price: 50 }] } },
+      { id: 'sw3', name: 'Chicken Cheese Sandwich', category: 'Sandwiches', price: 400, image: 'images/chicken-cheese-sandwich.jpg', remote: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSRKJLhRJ2D-mWjHrfMmRG9gV0FCUesjgDBu4Yr5lL0AQ&s=10', description: 'Fresh bread layered with chicken filling, melted cheese, fresh vegetables, and sauces.', tag: 'Cheesy', options: { type: 'single', label: 'Choose Extra Cheese Option:', choices: [{ id: 'no_cheese', label: 'No Extra Cheese', price: 0 }, { id: 'add_cheese', label: 'Add Extra Cheese Slice (+Rs. 50)', price: 50 }] } },
+
+      // SAMOSAS
+      { id: 'sa1', name: 'Pizza Samosa', category: 'Samosas', price: 80, image: 'images/pizza-samosa.jpg', remote: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTwkQf5VyV2KTaq3MR2fC0yfZlL5-af3buE4fdzhCAp1A&s=10', description: 'Crispy golden samosa filled with delicious pizza-style melted cheese and savory toppings.', tag: 'Fusion', options: null },
+      { id: 'sa2', name: 'Malai Boti Samosa', category: 'Samosas', price: 60, image: 'images/malai-boti-samosa.jpg', remote: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQDo6gTYMKGXK_BZhqvl1TUd38FZ0Iw-LHSWB5FJuOmYQ&s=10', description: 'Crispy pastry stuffed with creamy, flavorful malai boti chicken filling.', tag: 'Creamy', options: null },
+      { id: 'sa3', name: 'Chicken Sabzi Samosa', category: 'Samosas', price: 60, image: 'images/chicken-sabzi-samosa.jpg', remote: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRWht4wf6JzOBMCM5YA84NDCEDD6qNh61gNGjJzZlhuuQ&s=10', description: 'Golden fried samosa packed with seasoned chicken and mixed vegetables.', tag: 'Savory', options: null },
+      { id: 'sa4', name: 'Aloo Samosa', category: 'Samosas', price: 40, image: 'images/aloo-samosa.jpg', remote: 'https://mymaxhub.com/cdn/shop/files/1_47a0bc7e-c99e-420f-bae0-b65fe7fa6399.jpg?v=1740607589', description: 'Classic crispy samosa filled with spiced potato mixture.', tag: 'Classic', options: null },
+
+      // ROLLS
+      { id: 'r1', name: 'Chicken Sabzi Roll', category: 'Rolls', price: 60, image: 'images/chicken-sabzi-roll.jpg', remote: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSZS6Xv6KQvkwbvSo5PMT7hJ-WtClY6sgjrpeMi366oxg&s=10', description: 'Fresh paratha roll filled with sautéed chicken, mixed vegetables, and tangy chutney.', tag: 'Street Style', options: null },
+      { id: 'r2', name: 'Kabab Roll', category: 'Rolls', price: 60, image: 'images/kabab-roll.jpg', remote: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQYKYWvYJSy1ijKuOaZY_o8Mghzo_BTn7KctbPfpcF1P6SV8t1t0omENLk&s=10', description: 'Soft paratha wrapped around a flavorful seekh kabab, onions, and chutney.', tag: 'Smoky Kabab', options: null },
+
+      // FRIES
+      { id: 'f1', name: 'Masala Fries', category: 'Fries', price: 100, image: 'images/masala-fries.jpg', remote: 'https://images.unsplash.com/photo-1576107232684-1279f390859f?auto=format&fit=crop&w=600&q=80', description: 'Crispy fries tossed with delicious masala seasoning.', tag: 'Choose Size', options: { type: 'single', label: 'Select Size:', choices: [{ id: 'small', label: 'Small — Rs. 100', price: 100 }, { id: 'regular', label: 'Regular — Rs. 130', price: 130 }, { id: 'full', label: 'Full — Rs. 200', price: 200 }] } },
+
+      // DESSERTS
+      { id: 'd1', name: 'Three Milk Cake', category: 'Desserts', price: 250, image: 'images/three-milk-cake.jpg', remote: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQY5bvnHs6GMutKMhgkllWdyGNvGAipdXhMa6Z0ZKiXuA&s=10', description: 'A soft, creamy dessert cake soaked in a rich three-milk mixture.', tag: 'Sweet Dessert', options: null },
+
+      // DRINKS
+      { id: 'dr1', name: 'Next Cola 300ml', category: 'Drinks', price: 70, image: 'images/next-cola-300ml.jpg', remote: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTrM1Zhe-ViJ9Q4LGuu3sQoL83oRq_w0SVY4PVfJbaQfQ&s=10', description: 'Chilled 300ml carbonated cola soft drink bottle.', tag: '300ml', options: null },
+      { id: 'dr2', name: 'FizzUp 300ml', category: 'Drinks', price: 70, image: 'images/fizzup-300ml.jpg', remote: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTAPXeg1tCaFReYoZwYp01KbCYWYFdblkMxWJfHk3fjzg&s=10', description: 'Refreshing 300ml lemon-lime fizzy soft drink bottle.', tag: '300ml', options: null },
+      { id: 'dr3', name: 'Next Water Bottle', category: 'Drinks', price: 50, image: 'images/next-water-bottle.jpg', remote: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQAbn7eh_jmzS-g1r6AxCKpLrP41jtSBHkPeFkRYKzqYg&s=10', description: 'Pure chilled Next mineral water bottle.', tag: 'Chilled', options: null }
+    ];
+
+    const CATEGORIES = ['Burgers', 'Shawarma', 'Sandwiches', 'Samosas', 'Rolls', 'Fries', 'Desserts', 'Drinks'];
+    const FALLBACK_IMAGE = 'images/fallback.jpg';
+    const FALLBACK_REMOTE = 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=600&q=80';
+
+    let cart = [];
+    let currentModalProduct = null;
+    let modalQty = 1;
+    let selectedOptionId = null;
+    let searchQuery = '';
+
+    const categoryScrollBar = document.getElementById('categoryScrollBar');
+    const menuSectionsContainer = document.getElementById('menuSectionsContainer');
+    const searchInput = document.getElementById('searchInput');
+    const productModalOverlay = document.getElementById('productModalOverlay');
+    const modalImg = document.getElementById('modalImg');
+    const modalCategory = document.getElementById('modalCategory');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalPrice = document.getElementById('modalPrice');
+    const modalDesc = document.getElementById('modalDesc');
+    const modalOptionsBox = document.getElementById('modalOptionsBox');
+    const modalOptionsLabel = document.getElementById('modalOptionsLabel');
+    const modalOptionsRow = document.getElementById('modalOptionsRow');
+    const modalQtyVal = document.getElementById('modalQtyVal');
+    const cartDrawer = document.getElementById('cartDrawer');
+    const cartOverlay = document.getElementById('cartOverlay');
+    const cartItemsContainer = document.getElementById('cartItemsContainer');
+    const cartFooter = document.getElementById('cartFooter');
+    const cartTotalAmount = document.getElementById('cartTotalAmount');
+    const cartCount = document.getElementById('cartCount');
+    const mobileBarTotal = document.getElementById('mobileBarTotal');
+    const mobileBarCount = document.getElementById('mobileBarCount');
+    const toastContainer = document.getElementById('toastContainer');
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    /* 2. RENDER STICKY CATEGORY PILLS */
+    function renderCategoryPills() {
+      categoryScrollBar.innerHTML = '';
+      CATEGORIES.forEach((cat, idx) => {
+        const pill = document.createElement('button');
+        pill.className = `cat-pill ${idx === 0 && !searchQuery ? 'active' : ''}`;
+        pill.dataset.category = cat;
+        pill.textContent = cat;
+        pill.addEventListener('click', () => {
+          // Clear search when clicking a category pill
+          if (searchQuery) {
+            searchQuery = '';
+            searchInput.value = '';
+            renderMenuSections();
+          }
+          const targetSection = document.getElementById(`cat-${cat.toLowerCase()}`);
+          if (targetSection) {
+            targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+          setActivePill(cat);
+        });
+        categoryScrollBar.appendChild(pill);
+      });
+    }
+
+    function setActivePill(catName) {
+      document.querySelectorAll('.cat-pill').forEach(pill => {
+        const isActive = pill.dataset.category === catName;
+        pill.classList.toggle('active', isActive);
+        if (isActive) {
+          // scroll only the pill bar, so the page scroll is never interrupted
+          categoryScrollBar.scrollTo({ left: pill.offsetLeft - (categoryScrollBar.clientWidth - pill.offsetWidth) / 2, behavior: 'smooth' });
+        }
+      });
+    }
+
+    /* 3. RENDER ALL CATEGORY SECTIONS (Cheezious continuous scroll) */
+    function renderMenuSections() {
+      menuSectionsContainer.innerHTML = '';
+
+      // If searching, filter across all products
+      if (searchQuery.trim() !== '') {
+        const q = searchQuery.trim().toLowerCase();
+        const results = MENU_DATA.filter(p =>
+          p.name.toLowerCase().includes(q) ||
+          p.category.toLowerCase().includes(q) ||
+          p.description.toLowerCase().includes(q)
+        );
+
+        const section = document.createElement('section');
+        section.className = 'menu-category-section';
+        section.innerHTML = `
+          <div class="category-header-row">
+            <h2 class="category-heading">Search Results</h2>
+            <span class="category-count-badge">${results.length} found</span>
+          </div>
+          <div class="product-grid" id="searchGrid"></div>
+        `;
+        menuSectionsContainer.appendChild(section);
+
+        const grid = section.querySelector('#searchGrid');
+        if (results.length === 0) {
+          grid.innerHTML = `<p style="grid-column:1/-1;color:var(--muted-green);padding:20px 0;">No menu items matched "${searchQuery.replace(/[<>&"]/g, '')}". Try another keyword.</p>`;
+        } else {
+          results.forEach(p => grid.appendChild(createProductCard(p)));
+        }
+        return;
+      }
+
+      // Normal Cheezious-style continuous categories
+      CATEGORIES.forEach(cat => {
+        const items = MENU_DATA.filter(p => p.category === cat);
+        const section = document.createElement('section');
+        section.className = 'menu-category-section';
+        section.id = `cat-${cat.toLowerCase()}`;
+
+        const header = document.createElement('div');
+        header.className = 'category-header-row';
+        header.innerHTML = `
+          <h2 class="category-heading">${cat}</h2>
+          <span class="category-count-badge">${items.length} ${items.length === 1 ? 'item' : 'items'}</span>
+        `;
+
+        const grid = document.createElement('div');
+        grid.className = 'product-grid';
+        items.forEach(p => grid.appendChild(createProductCard(p)));
+
+        section.appendChild(header);
+        section.appendChild(grid);
+        menuSectionsContainer.appendChild(section);
+      });
+    }
+
+    function createProductCard(product) {
+      const card = document.createElement('article');
+      card.className = 'product-card';
+
+      let priceHTML = `<span class="card-price">Rs. ${product.price}</span>`;
+      if (product.id === 'f1') {
+        priceHTML = `<span class="card-price">Rs. 100<small>Small • Reg 130 • Full 200</small></span>`;
+      }
+
+      card.innerHTML = `
+        <div class="card-img-wrap">
+          <span class="card-tag">${product.tag || product.category}</span>
+          <img src="${product.image}" alt="${product.name}" loading="lazy" data-remote="${product.remote}" onerror="imgFallback(this)" />
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">${product.name}</h3>
+          <p class="card-desc">${product.description}</p>
+          <div class="card-footer">
+            ${priceHTML}
+            <button class="card-add-btn" type="button">+ Add</button>
+          </div>
+        </div>
+      `;
+
+      card.addEventListener('click', () => openProductModal(product.id));
+      return card;
+    }
+
+    /* 4. SCROLL SPY TO UPDATE ACTIVE CATEGORY PILL (Cheezious behavior) */
+    let isSpyPaused = false;
+    window.addEventListener('scroll', () => {
+      // Sticky navbar / back-to-top
+      const backToTop = document.getElementById('backToTopBtn');
+      if (window.scrollY > 350) backToTop.classList.add('visible');
+      else backToTop.classList.remove('visible');
+
+      if (searchQuery || isSpyPaused) return;
+
+      const sections = document.querySelectorAll('.menu-category-section');
+      const offset = document.getElementById('menuBar').getBoundingClientRect().bottom + 30;
+      let currentCat = CATEGORIES[0];
+
+      sections.forEach(sec => {
+        const top = sec.getBoundingClientRect().top;
+        if (top <= offset) {
+          currentCat = sec.id.replace('cat-', '');
+          // Match capitalization
+          const found = CATEGORIES.find(c => c.toLowerCase() === currentCat.toLowerCase());
+          if (found) currentCat = found;
+        }
+      });
+
+      setActivePill(currentCat);
+    }, { passive: true });
+
+    /* 5. SEARCH INPUT */
+    searchInput.addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      renderMenuSections();
+    });
+
+    /* 6. PRODUCT DETAIL MODAL */
+    function openProductModal(productId) {
+      const product = MENU_DATA.find(p => p.id === productId);
+      if (!product) return;
+
+      currentModalProduct = product;
+      modalQty = 1;
+      selectedOptionId = null;
+
+      modalImg.dataset.step = 0;
+      modalImg.dataset.remote = product.remote;
+      modalImg.onerror = () => imgFallback(modalImg);
+      modalImg.src = product.image;
+      modalImg.alt = product.name;
+      modalCategory.textContent = product.category;
+      modalTitle.textContent = product.name;
+      modalDesc.textContent = product.description;
+
+      if (product.options && product.options.choices.length > 0) {
+        modalOptionsBox.style.display = 'block';
+        modalOptionsLabel.textContent = product.options.label;
+        modalOptionsRow.innerHTML = '';
+
+        product.options.choices.forEach((choice, idx) => {
+          const label = document.createElement('label');
+          label.className = 'option-item';
+          const radio = document.createElement('input');
+          radio.type = 'radio';
+          radio.name = 'productOption';
+          radio.value = choice.id;
+          radio.checked = idx === 0;
+          if (idx === 0) selectedOptionId = choice.id;
+
+          radio.addEventListener('change', () => {
+            selectedOptionId = choice.id;
+            updateModalPrice();
+          });
+
+          label.appendChild(radio);
+          label.appendChild(document.createTextNode(choice.label));
+          modalOptionsRow.appendChild(label);
+        });
+      } else {
+        modalOptionsBox.style.display = 'none';
+      }
+
+      updateModalPrice();
+      modalQtyVal.textContent = modalQty;
+      productModalOverlay.classList.add('active');
+      document.body.classList.add('no-scroll');
+    }
+
+    function getModalUnitPrice() {
+      if (!currentModalProduct) return 0;
+      if (!currentModalProduct.options) return currentModalProduct.price;
+      const chosen = currentModalProduct.options.choices.find(c => c.id === selectedOptionId);
+      if (!chosen) return currentModalProduct.price;
+      if (currentModalProduct.id === 'f1') return chosen.price;
+      return currentModalProduct.price + chosen.price;
+    }
+
+    function updateModalPrice() {
+      modalPrice.textContent = `Rs. ${getModalUnitPrice() * modalQty}`;
+    }
+
+    function closeProductModal() {
+      productModalOverlay.classList.remove('active');
+      if (!cartDrawer.classList.contains('open')) document.body.classList.remove('no-scroll');
+      currentModalProduct = null;
+    }
+
+    document.getElementById('modalQtyMinus').addEventListener('click', () => {
+      if (modalQty > 1) { modalQty--; modalQtyVal.textContent = modalQty; updateModalPrice(); }
+    });
+
+    document.getElementById('modalQtyPlus').addEventListener('click', () => {
+      if (modalQty < 20) { modalQty++; modalQtyVal.textContent = modalQty; updateModalPrice(); }
+    });
+
+    document.getElementById('modalAddToCartBtn').addEventListener('click', () => {
+      if (!currentModalProduct) return;
+
+      let optionLabel = '';
+      let unitPrice = currentModalProduct.price;
+      let optionId = 'default';
+
+      if (currentModalProduct.options) {
+        const chosen = currentModalProduct.options.choices.find(c => c.id === selectedOptionId);
+        if (chosen) {
+          optionId = chosen.id;
+          if (currentModalProduct.id === 'f1') {
+            optionLabel = chosen.label.split('—')[0].trim();
+            unitPrice = chosen.price;
+          } else {
+            optionLabel = chosen.label.replace(/\s*\(\+Rs\.\s*\d+\)/i, '').trim();
+            unitPrice = currentModalProduct.price + chosen.price;
+          }
+        }
+      }
+
+      addToCart({
+        id: currentModalProduct.id,
+        name: currentModalProduct.name,
+        unitPrice,
+        optionId,
+        optionLabel,
+        image: currentModalProduct.image,
+        remote: currentModalProduct.remote
+      }, modalQty);
+
+      closeProductModal();
+    });
+
+    document.getElementById('modalCloseBtn').addEventListener('click', closeProductModal);
+    productModalOverlay.addEventListener('click', e => { if (e.target === productModalOverlay) closeProductModal(); });
+
+    /* 7. SHOPPING CART LOGIC */
+    function addToCart(item, qty) {
+      const cartKey = `${item.id}__${item.optionId}`;
+      const existing = cart.find(c => c.key === cartKey);
+      if (existing) existing.qty += qty;
+      else cart.push({ key: cartKey, ...item, qty });
+
+      updateCartUI();
+      showToast(`Added ${qty}x ${item.name}${item.optionLabel ? ` (${item.optionLabel})` : ''}`);
+      cartCount.classList.add('pop');
+      setTimeout(() => cartCount.classList.remove('pop'), 250);
+    }
+
+    function updateCartUI() {
+      let totalCount = 0;
+      let totalPrice = 0;
+      cart.forEach(item => {
+        totalCount += item.qty;
+        totalPrice += item.unitPrice * item.qty;
+      });
+
+      cartCount.textContent = totalCount;
+      mobileBarCount.textContent = totalCount;
+      mobileBarTotal.textContent = `Rs. ${totalPrice}`;
+      cartTotalAmount.textContent = `Rs. ${totalPrice}`;
+
+      if (cart.length === 0) {
+        cartItemsContainer.innerHTML = `
+          <div class="cart-empty">
+            <h4>Your cart is empty</h4>
+            <p>Add items from our menu to place your order.</p>
+          </div>
+        `;
+        cartFooter.style.display = 'none';
+        return;
+      }
+
+      cartFooter.style.display = 'block';
+      cartItemsContainer.innerHTML = '';
+
+      cart.forEach(item => {
+        const el = document.createElement('div');
+        el.className = 'cart-item';
+        el.innerHTML = `
+          <img class="cart-item-img" src="${item.image}" alt="${item.name}" data-remote="${item.remote}" onerror="imgFallback(this)" />
+          <div class="cart-item-info">
+            <div class="cart-item-title">${item.name}</div>
+            ${item.optionLabel ? `<span class="cart-item-opt">${item.optionLabel}</span>` : ''}
+            <div class="cart-item-price">Rs. ${item.unitPrice} × ${item.qty} = <strong>Rs. ${item.unitPrice * item.qty}</strong></div>
+          </div>
+          <div class="cart-item-controls">
+            <div class="mini-qty">
+              <button type="button" data-action="minus" data-key="${item.key}">−</button>
+              <span>${item.qty}</span>
+              <button type="button" data-action="plus" data-key="${item.key}">+</button>
+            </div>
+            <button type="button" class="remove-item-btn" data-action="remove" data-key="${item.key}">Remove</button>
+          </div>
+        `;
+        cartItemsContainer.appendChild(el);
+      });
+    }
+
+    cartItemsContainer.addEventListener('click', e => {
+      const btn = e.target.closest('button');
+      if (!btn) return;
+      const { action, key } = btn.dataset;
+      const item = cart.find(c => c.key === key);
+      if (!item) return;
+
+      if (action === 'minus') {
+        item.qty--;
+        if (item.qty <= 0) cart = cart.filter(c => c.key !== key);
+      } else if (action === 'plus') {
+        item.qty++;
+      } else if (action === 'remove') {
+        cart = cart.filter(c => c.key !== key);
+      }
+      updateCartUI();
+    });
+
+    function openCart() {
+      cartDrawer.classList.add('open');
+      cartOverlay.classList.add('active');
+      document.body.classList.add('no-scroll');
+    }
+
+    function closeCart() {
+      cartDrawer.classList.remove('open');
+      cartOverlay.classList.remove('active');
+      if (!productModalOverlay.classList.contains('active')) document.body.classList.remove('no-scroll');
+    }
+
+    document.getElementById('openCartBtn').addEventListener('click', openCart);
+    document.getElementById('mobileViewCartBtn').addEventListener('click', openCart);
+    document.getElementById('closeCartBtn').addEventListener('click', closeCart);
+    cartOverlay.addEventListener('click', closeCart);
+
+    /* CURRENT LOCATION */
+    let locationLink = '';
+    const locationBtn = document.getElementById('locationBtn');
+    const locationNote = document.getElementById('locationNote');
+
+    function locationFailed(text) {
+      locationBtn.disabled = false;
+      locationBtn.textContent = '📍 Try Location Again';
+      locationNote.textContent = text;
+    }
+
+    locationBtn.addEventListener('click', () => {
+      if (!navigator.geolocation) {
+        locationFailed('Location is not supported here. You can share it inside WhatsApp.');
+        return;
+      }
+      locationBtn.disabled = true;
+      locationBtn.textContent = 'Getting your location...';
+      navigator.geolocation.getCurrentPosition(pos => {
+        const { latitude, longitude } = pos.coords;
+        locationLink = `https://maps.google.com/?q=${latitude.toFixed(6)},${longitude.toFixed(6)}`;
+        locationBtn.disabled = false;
+        locationBtn.textContent = '✅ Location Added (tap to refresh)';
+        locationNote.textContent = 'Now tap Checkout on WhatsApp and press Send.';
+      }, () => {
+        locationLink = '';
+        locationFailed('Could not get location. Allow location access, or share it inside WhatsApp.');
+      }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 });
+    });
+
+    /* 8. WHATSAPP CHECKOUT */
+    document.getElementById('checkoutWhatsAppBtn').addEventListener('click', () => {
+      if (cart.length === 0) return;
+      let total = 0;
+      let message = `Hello Fresh Cravings Cafe!\n\nI would like to place an order.\n\nOrder Details:\n`;
+
+      cart.forEach(item => {
+        const lineTotal = item.unitPrice * item.qty;
+        total += lineTotal;
+        const opt = item.optionLabel ? ` (${item.optionLabel})` : '';
+        message += `• ${item.name}${opt} — Quantity: ${item.qty} — Price: Rs. ${lineTotal}\n`;
+      });
+
+      message += `\n*Total: Rs. ${total}*\n\n`;
+      message += `Please confirm my order. Thank you!\n\n`;
+      if (locationLink) message += `*My Current Location:*\n${locationLink}\n\n`;
+      message += `*Please fill in your delivery details:*\n`;
+      message += `Name: \n`;
+      message += `Address: `;
+      const url = `https://wa.me/923024413696?text=${encodeURIComponent(message)}`;
+      if (!window.open(url, '_blank')) window.location.href = url;
+    });
+
+    /* 9. MOBILE MENU & UI HELPERS */
+    document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+      document.getElementById('mobileNav').classList.toggle('open');
+    });
+
+    document.querySelectorAll('#mobileNav a').forEach(a => {
+      a.addEventListener('click', () => document.getElementById('mobileNav').classList.remove('open'));
+    });
+
+    document.getElementById('backToTopBtn').addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        closeProductModal();
+        closeCart();
+        document.getElementById('mobileNav').classList.remove('open');
+      }
+    });
+
+    function showToast(msg) {
+      const toast = document.createElement('div');
+      toast.className = 'toast';
+      toast.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>${msg}</span>`;
+      toastContainer.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transition = 'opacity 0.25s ease';
+        setTimeout(() => toast.remove(), 260);
+      }, 2400);
+    }
+
+    /* 10. INIT */
+    renderCategoryPills();
+    renderMenuSections();
+    updateCartUI();
+  </script>
+</body>
+</html>
